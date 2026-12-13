@@ -130,6 +130,6 @@ A crafted PDF exploits an unpatched pdf.js vulnerability to run JavaScript in th
 - No user-generated content shared between users
 
 ## 5. Legal
-- Copyright 2026 Erik Josephson. All rights reserved.
+- Licensed under the MIT License. Copyright 2026 Erik Josephson.
 - Disclaimer: The site is not affiliated with, endorsed by, or in any way officially connected to Delta Air Lines, Inc. All trademarks and service marks are the property of their respective owners.
 - No Delta logos or branding are used.
