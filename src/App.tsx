@@ -6,7 +6,6 @@ import { ActivityTable } from './components/ActivityTable';
 import { ImportPanel } from './components/ImportPanel';
 import { Settings } from './components/Settings';
 import { HowToUse } from './components/HowToUse';
-import { Analytics } from '@vercel/analytics/react';
 import './App.css';
 
 export default function App() {
@@ -87,11 +86,10 @@ export default function App() {
         <p>&copy; 2026 Erik Josephson. All rights reserved.</p>
         <p>No data is stored or sent anywhere. When you leave the page, all data is gone.</p>
         <p className="disclaimer">
-          This site is not affiliated with, endorsed by, or in any way officially connected to Delta Air Lines, Inc.
+          This app is not affiliated with, endorsed by, or in any way officially connected to Delta Air Lines, Inc.
           All trademarks and service marks are the property of their respective owners.
         </p>
       </footer>
-      <Analytics />
     </div>
   );
 }

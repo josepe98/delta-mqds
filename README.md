@@ -1,6 +1,6 @@
 # delta-mqds
 
-A free, browser-based tool for Delta Air Lines loyalty members to track Medallion Qualification Dollars (MQDs) and forecast progress toward Silver, Gold, Platinum, or Diamond status.
+A free, local, browser-based tool for Delta Air Lines loyalty members to track Medallion Qualification Dollars (MQDs) and forecast progress toward Silver, Gold, Platinum, or Diamond status.
 
 Upload your Delta Account Activity PDFs and see your year-to-date MQDs, pending activity, projected year-end totals, and credit card spending forecasts — all in your browser. No data leaves your device.
 
@@ -25,7 +25,11 @@ npm install
 npm run dev
 ```
 
-Build: `npm run build` · Preview: `npm run preview`
+Then open http://localhost:5183.
+
+To run the production build instead: `npm run build`, then `npm run preview`, and open http://localhost:4183.
+
+This app is local only — it is not hosted anywhere, and it contains no analytics or tracking.
 
 ## License
 
