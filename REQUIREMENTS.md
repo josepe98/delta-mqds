@@ -69,10 +69,10 @@ A web-based tool that helps airline loyalty program members track their Medallio
 ## 3. Non-Functional Requirements
 
 ### 3.1 Privacy & Data Handling
-- **No server.** The site is a static web application. There is no backend, no API, and no database.
+- **No server.** The app is a static web application that runs locally. There is no backend, no API, and no database.
 - **No data storage.** Nothing is saved to localStorage, cookies, session storage, or any cloud service. All data exists only in browser memory (React state) during the active session.
 - **No persistence.** When the user closes the tab, refreshes, or navigates away, all data is permanently gone.
-- **Minimal analytics.** Vercel Analytics is used for anonymous page-view counting and performance measurement. It does not use cookies, does not collect personal data, and cannot see any imported MQD data. No other analytics or tracking scripts are present.
+- **No analytics.** There are no analytics, tracking, or telemetry scripts of any kind.
 - **Local PDF processing.** PDFs are parsed entirely in the browser using JavaScript. The file is never uploaded anywhere.
 
 ### 3.2 Technology Stack
@@ -82,7 +82,9 @@ A web-based tool that helps airline loyalty program members track their Medallio
 - No other runtime dependencies
 
 ### 3.3 Deployment
-- Static site hosting (Vercel, Netlify, or similar)
+- Local only. The app is not hosted anywhere; it is run on the user's own machine with `npm run dev`, or `npm run build && npm run preview` for the production build.
+- The local server binds to `localhost` only (dev: port 5183, preview: port 4183).
+- Security headers (CSP, `X-Frame-Options`, etc.) are sent by the preview server, configured in `vite.config.ts`.
 - No server-side infrastructure required
 
 ## 4. Security
@@ -126,7 +128,7 @@ A crafted PDF exploits an unpatched pdf.js vulnerability to run JavaScript in th
 - No authentication or session management
 - No cookies or local storage
 - No file uploads to any server
-- No third-party analytics or tracking scripts (Vercel Analytics is present but cookie-free and data-blind)
+- No analytics or tracking scripts
 - No user-generated content shared between users
 
 ## 5. Legal

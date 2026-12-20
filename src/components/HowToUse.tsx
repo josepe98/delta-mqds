@@ -62,7 +62,7 @@ export function HowToUse() {
         <h3>How It Works &mdash; Privacy &amp; Security</h3>
         <ul>
           <li>
-            <strong>No server, no database.</strong> This site runs entirely in your browser.
+            <strong>No server, no database.</strong> This app runs entirely in your browser, on your own computer.
             Your PDF is parsed locally using JavaScript &mdash; it is never uploaded to any server.
           </li>
           <li>
@@ -71,9 +71,7 @@ export function HowToUse() {
           </li>
           <li>
             <strong>No history.</strong> There are no user accounts and no login.
-            We use Vercel Analytics to count page views and measure performance.
-            This collects no personal data, does not use cookies, and cannot see
-            any of your imported MQD data.
+            There is no analytics or tracking of any kind.
           </li>
           <li>
             <strong>When you leave, it's gone.</strong> If you close the tab, refresh the page,
