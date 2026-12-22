@@ -1,4 +1,4 @@
-export function HowToUse() {
+export function HowToUse({ dataFile }: { dataFile: string }) {
   return (
     <div className="how-to-use">
       <h2>How to Use</h2>
@@ -9,6 +9,11 @@ export function HowToUse() {
           <li>
             <strong>Export your MQD Account Activity.</strong> Log in to your account,
             go to your Account Activity page, and download the PDF.
+          </li>
+          <li>
+            <strong>Choose the traveler.</strong> Pick whose MQDs you are tracking in the
+            selector at the top of the page. Add or rename travelers in <strong>Settings</strong>.
+            The year selector beside it chooses which year the Dashboard and Activity tabs show.
           </li>
           <li>
             <strong>Import the PDF.</strong> Go to the <strong>Import</strong> tab, select the
@@ -62,21 +67,22 @@ export function HowToUse() {
         <h3>How It Works &mdash; Privacy &amp; Security</h3>
         <ul>
           <li>
-            <strong>No server, no database.</strong> This app runs entirely in your browser, on your own computer.
-            Your PDF is parsed locally using JavaScript &mdash; it is never uploaded to any server.
+            <strong>Runs on your computer.</strong> This app runs entirely on your own computer.
+            Your PDF is parsed locally in the browser &mdash; it is never uploaded anywhere.
           </li>
           <li>
-            <strong>No data is stored.</strong> Nothing is saved to your device, to cookies, or
-            to any cloud service. All data exists only in memory while the page is open.
+            <strong>Your data is saved locally.</strong> Activity, travelers and settings are saved
+            automatically to one file on this computer{dataFile ? <>: <code>{dataFile}</code></> : null}.
+            They are still there the next time you open the app, in any browser.
           </li>
           <li>
-            <strong>No history.</strong> There are no user accounts and no login.
-            There is no analytics or tracking of any kind.
+            <strong>Nothing leaves this computer.</strong> There are no user accounts, no login,
+            no cloud service, and no analytics or tracking of any kind.
           </li>
           <li>
-            <strong>When you leave, it's gone.</strong> If you close the tab, refresh the page,
-            or navigate away, all of your data is permanently erased. There is no way to recover
-            it unless you exported a backup first.
+            <strong>Daily backups.</strong> Before the first change of each day, the previous
+            version of the file is copied into a <code>backups</code> folder beside it. The last
+            14 daily copies are kept.
           </li>
         </ul>
       </div>

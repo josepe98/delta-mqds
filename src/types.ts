@@ -64,3 +64,17 @@ export const DEFAULT_CATEGORIES = [
 ];
 
 export type Tab = 'dashboard' | 'activity' | 'import' | 'settings' | 'how-to-use';
+
+export interface Traveler {
+  id: string;
+  name: string;
+  entries: MQDEntry[];
+  settings: UserSettings;
+}
+
+// Everything the app saves to disk.
+export interface AppData {
+  version: 1;
+  activeTravelerId: string;
+  travelers: Traveler[];
+}

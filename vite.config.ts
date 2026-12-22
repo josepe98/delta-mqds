@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { mqdDataStore } from './server/dataStore'
 
 // Security headers for the locally served production build (`npm run preview`).
 // These replace the headers the hosted deployment used to send.
@@ -13,7 +14,8 @@ const securityHeaders = {
 }
 
 export default defineConfig({
-  plugins: [react()],
+  // mqdDataStore serves /api/data, which saves the app's data to a file on this machine.
+  plugins: [react(), mqdDataStore()],
   // Bound to localhost only; fixed ports, fail rather than silently pick another.
   server: { host: 'localhost', port: 5183, strictPort: true },
   preview: { host: 'localhost', port: 4183, strictPort: true, headers: securityHeaders },

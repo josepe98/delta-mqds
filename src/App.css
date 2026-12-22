@@ -1059,3 +1059,78 @@ body {
     padding: 1rem;
   }
 }
+
+/* Traveler and year selectors in the header */
+.header-selectors {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: 1rem;
+}
+
+.header-selectors select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Saved-data loading and save failures */
+.load-message {
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.data-alert {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: rgba(220, 38, 38, 0.07);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.data-alert strong {
+  color: var(--color-danger);
+}
+
+.save-status.saved {
+  color: var(--color-earned);
+}
+
+.save-status.saving {
+  color: var(--color-text-muted);
+}
+
+.save-status.error {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+/* A save failure stays in view however far the page is scrolled. */
+.data-alert.sticky {
+  position: sticky;
+  top: 76px;
+  z-index: 50;
+  background: #FEF2F2;
+  box-shadow: var(--shadow);
+}
+
+.traveler-name-input {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+}
