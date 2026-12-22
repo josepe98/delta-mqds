@@ -61,6 +61,8 @@ export const DEFAULT_CATEGORIES = [
   'MQD Boost',
   'MQD Headstart',
   'Delta Cars & Stays',
+  'Delta Vacations',
+  'Seat Upgrade',
 ];
 
 export type Tab = 'dashboard' | 'activity' | 'import' | 'settings' | 'how-to-use';
