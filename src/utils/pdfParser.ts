@@ -41,9 +41,22 @@ function normalizeText(text: string): string[] {
   // Join same-line fragments: "\n \n" -> " "
   const joined = text.replace(/\n \n/g, ' ');
 
-  return joined
-    .split('\n')
-    .map((l) => l.trim())
+  const trimmed = joined.split('\n').map((l) => l.trim());
+
+  // Every printed page starts with a three-line header: the member's name,
+  // their balance ("49,314 miles") and a one-digit counter. Remove all three
+  // so they cannot sit between an entry's title and its date.
+  const pageHeader = new Set<number>();
+  for (let i = 0; i < trimmed.length; i++) {
+    if (/^[\d,]+ miles$/.test(trimmed[i])) {
+      pageHeader.add(i);
+      if (i > 0) pageHeader.add(i - 1);
+      if (i + 1 < trimmed.length && /^\d+$/.test(trimmed[i + 1])) pageHeader.add(i + 1);
+    }
+  }
+
+  return trimmed
+    .filter((_, i) => !pageHeader.has(i))
     .filter((l) => {
       if (!l) return false;
       if (/^\d+ of \d+/.test(l)) return false;
@@ -154,6 +167,20 @@ function parsePendingSection(lines: string[]): ParsedBlock[] {
   return entries;
 }
 
+const STARTS_WITH_DATE = /^[A-Z][a-z]{2}\s+\d{1,2},\s+\d{4}/;
+const DETAIL_LINE = /^(Posted|Base |Bonus|Total |Distance Flown|Ticket#|[-,\d]+\s+Miles|\$)/;
+
+// Every posted entry is a title line followed by a line that starts with the
+// activity date. Recognizing that shape finds entries whatever their title is,
+// so a kind of activity the parser has never seen still gets its own block
+// instead of being absorbed into the entry above it.
+function isTitleBeforeDate(lines: string[], i: number): boolean {
+  if (i + 1 >= lines.length) return false;
+  if (!STARTS_WITH_DATE.test(lines[i + 1])) return false;
+  const line = lines[i];
+  return !STARTS_WITH_DATE.test(line) && !DETAIL_LINE.test(line);
+}
+
 function parsePostedSection(lines: string[]): ParsedBlock[] {
   const blocks: string[][] = [];
   let current: string[] = [];
@@ -173,7 +200,9 @@ function parsePostedSection(lines: string[]): ParsedBlock[] {
       // Rollover
       /^Rollover MQDs/i.test(line) ||
       // Distance Flown marks a boundary — orphaned MQD entries follow
-      /^Distance Flown/.test(line);
+      /^Distance Flown/.test(line) ||
+      // Any other title, recognized by the date line that follows it
+      isTitleBeforeDate(lines, i);
 
     if (isEntryStart && current.length > 0) {
       blocks.push(current);
@@ -240,15 +269,25 @@ function parsePostedBlock(block: string[]): ParsedBlock | null {
       flightNumber = flightMatch[3];
       description = header;
     }
-  } else if (/rental|Delta\.com\/cars|Delta\.com\/hotels/i.test(header)) {
+  } else if (/^Delta Vacations/i.test(header)) {
+    category = 'Delta Vacations';
+    description = header;
+  } else if (
+    /rental|Delta\.com\/cars|Delta\.com\/hotels|Delta\.com Hotels|Rent[- ]A[- ]Car/i.test(header) ||
+    fullText.includes('Delta Cars and Stays')
+  ) {
     category = 'Delta Cars & Stays';
     description = header;
   } else if (/^Rollover/i.test(header)) {
     category = 'Rollover MQDs';
     description = header;
+  } else if (/^Seat Upgrade/i.test(header)) {
+    category = 'Seat Upgrade';
+    description = header;
   } else {
     category = 'Other';
   }
+  const isKnownCategory = category !== 'Other';
 
   let date = '';
   let postedDate: string | undefined;
@@ -349,6 +388,9 @@ function parsePostedBlock(block: string[]): ParsedBlock | null {
   // Skip entries with no MQDs and negative miles (pure redemptions)
   if (!totalMQDs && totalMiles <= 0) return null;
   if (!date) return null;
+  // Activity of a kind the parser does not know (card-spend miles, ride-share
+  // miles, bonus miles) is kept only when it earned MQDs.
+  if (!isKnownCategory && !totalMQDs) return null;
 
   return {
     category,

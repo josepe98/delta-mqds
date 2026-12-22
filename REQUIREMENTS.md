@@ -8,7 +8,8 @@ A web-based tool that helps airline loyalty program members track their Medallio
 
 ### 2.1 PDF Import & Parsing
 - Parse Account Activity PDFs client-side using pdf.js (pdfjs-dist)
-- Extract all MQD-relevant entries: flights, MQD Boost, MQD Headstart, Delta Cars & Stays
+- Extract all MQD-relevant entries: flights, MQD Boost, MQD Headstart, Delta Cars & Stays (including Delta.com hotel and rental-car bookings), Delta Vacations, Seat Upgrade
+- Find posted entries by structure (a title line followed by a line starting with the activity date), not by a list of known titles, so an unfamiliar kind of activity becomes its own entry instead of being merged into the one above it. Unfamiliar activity that earned MQDs is imported as category "Other"; unfamiliar activity with no MQDs is skipped.
 - Handle both posted (complete) and pending entries
 - Support year filtering to exclude prior-year data from multi-year PDFs
 - Skip non-MQD entries: refunds, award redemptions, seat purchases
