@@ -35,7 +35,7 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
 }
 
 function hostnameOf(hostHeader: string): string {
-  // "localhost:4183" -> "localhost", "[::1]:4183" -> "[::1]"
+  // "localhost:5174" -> "localhost", "[::1]:5174" -> "[::1]"
   return hostHeader.replace(/:\d+$/, '').toLowerCase();
 }
 
