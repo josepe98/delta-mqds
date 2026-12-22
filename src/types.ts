@@ -65,7 +65,7 @@ export const DEFAULT_CATEGORIES = [
   'Seat Upgrade',
 ];
 
-export type Tab = 'dashboard' | 'activity' | 'import' | 'settings' | 'how-to-use';
+export type Tab = 'dashboard' | 'by-year' | 'activity' | 'import' | 'settings' | 'how-to-use';
 
 export interface Traveler {
   id: string;

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppData, MQDEntry, UserSettings, Tab, Traveler } from './types';
 import { loadAppData, saveAppData } from './persistence';
 import { Dashboard } from './components/Dashboard';
+import { YearComparison } from './components/YearComparison';
 import { ActivityTable } from './components/ActivityTable';
 import { ImportPanel } from './components/ImportPanel';
 import { Settings } from './components/Settings';
@@ -183,6 +184,9 @@ export default function App() {
           <button className={tab === 'dashboard' ? 'active' : ''} onClick={() => setTab('dashboard')}>
             Dashboard
           </button>
+          <button className={tab === 'by-year' ? 'active' : ''} onClick={() => setTab('by-year')}>
+            By Year
+          </button>
           <button className={tab === 'activity' ? 'active' : ''} onClick={() => setTab('activity')}>
             Activity
           </button>
@@ -222,6 +226,17 @@ export default function App() {
             year={year}
             settings={settings}
             onSettingsChange={setSettings}
+          />
+        )}
+        {tab === 'by-year' && (
+          <YearComparison
+            travelerName={traveler.name}
+            entries={entries}
+            selectedYear={year}
+            onSelectYear={(y) => {
+              setYear(y);
+              setTab('dashboard');
+            }}
           />
         )}
         {tab === 'activity' && (

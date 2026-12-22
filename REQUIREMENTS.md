@@ -33,6 +33,11 @@ A web-based tool that helps airline loyalty program members track their Medallio
 - Spending Forecast card with per-card monthly spend/MQDs table
 - Anticipated Trips card for manually adding future trip MQD estimates
 
+### 2.3a By Year
+- For the selected traveler, a table of MQDs by category with one column per year that has saved activity, plus an all-years column when there is more than one year
+- Total row (complete and pending together), a pending row when any MQDs are pending, and the Medallion status reached each year under the standard thresholds
+- Selecting a year heading opens that year on the Dashboard
+
 ### 2.4 Activity Table
 - Full list of the selected traveler's entries for the selected year
 - Filtering by category and status
