@@ -5,7 +5,7 @@
       "name": "mqd-preview",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "preview"],
-      "port": 4183
+      "port": 5174
     },
     {
       "name": "mqd-dev",

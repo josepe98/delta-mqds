@@ -18,5 +18,5 @@ export default defineConfig({
   plugins: [react(), mqdDataStore()],
   // Bound to localhost only; fixed ports, fail rather than silently pick another.
   server: { host: 'localhost', port: 5183, strictPort: true },
-  preview: { host: 'localhost', port: 4183, strictPort: true, headers: securityHeaders },
+  preview: { host: 'localhost', port: 5174, strictPort: true, headers: securityHeaders },
 })

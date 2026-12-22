@@ -28,7 +28,7 @@ npm run dev
 
 Then open http://localhost:5183.
 
-To run the production build instead: `npm run build`, then `npm run preview`, and open http://localhost:4183.
+To run the production build instead: `npm run build`, then `npm run preview`, and open http://localhost:5174.
 
 This app is local only — it is not hosted anywhere, and it contains no analytics or tracking.
 
