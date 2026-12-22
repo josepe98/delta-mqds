@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { UserSettings, StatusLevel, STATUS_THRESHOLDS, STATUS_COLORS, MQDEntry } from '../types';
+import { UserSettings, StatusLevel, STATUS_THRESHOLDS, STATUS_COLORS, MQDEntry, Traveler } from '../types';
+import { createTraveler } from '../persistence';
 import { createCard, exportCSV } from '../store';
 import { formatMQDs } from '../utils/formatters';
 
@@ -8,9 +9,22 @@ interface Props {
   entries: MQDEntry[];
   onSettingsChange: (settings: UserSettings) => void;
   onEntriesChange: (entries: MQDEntry[]) => void;
+  travelers: Traveler[];
+  activeTravelerId: string;
+  onTravelersChange: (travelers: Traveler[], activeTravelerId: string) => void;
 }
 
-export function Settings({ settings, entries, onSettingsChange, onEntriesChange }: Props) {
+export function Settings({
+  settings,
+  entries,
+  onSettingsChange,
+  onEntriesChange,
+  travelers,
+  activeTravelerId,
+  onTravelersChange,
+}: Props) {
+  const activeTraveler = travelers.find((t) => t.id === activeTravelerId) ?? travelers[0];
+  const [newTravelerName, setNewTravelerName] = useState('');
   const [newCategory, setNewCategory] = useState('');
   const [newCardName, setNewCardName] = useState('');
   const [newCardSpend, setNewCardSpend] = useState(0);
@@ -77,14 +91,82 @@ export function Settings({ settings, entries, onSettingsChange, onEntriesChange 
   }
 
   function handleClearData() {
-    if (confirm('This will delete all your data. Are you sure?')) {
+    if (confirm(`This will delete all saved activity for ${activeTraveler.name}, in every year. Are you sure?`)) {
       onEntriesChange([]);
     }
+  }
+
+  function addTraveler() {
+    const name = newTravelerName.trim();
+    if (!name) return;
+    const traveler = createTraveler(name);
+    onTravelersChange([...travelers, traveler], traveler.id);
+    setNewTravelerName('');
+  }
+
+  function renameTraveler(id: string, name: string) {
+    onTravelersChange(travelers.map((t) => (t.id === id ? { ...t, name } : t)), activeTravelerId);
+  }
+
+  function removeTraveler(target: Traveler) {
+    if (travelers.length <= 1) return;
+    const count = target.entries.length;
+    if (!confirm(`This will delete ${target.name} and their ${count} saved ${count === 1 ? 'entry' : 'entries'}. Are you sure?`)) return;
+    const remaining = travelers.filter((t) => t.id !== target.id);
+    onTravelersChange(remaining, target.id === activeTravelerId ? remaining[0].id : activeTravelerId);
   }
 
   return (
     <div className="settings-panel">
       <h2>Settings</h2>
+
+      <div className="card">
+        <h3>Travelers</h3>
+        <p className="card-description">
+          Each traveler has their own activity, status target, cards and anticipated trips.
+          The settings below apply to <strong>{activeTraveler.name}</strong>.
+        </p>
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th className="num">Saved entries</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {travelers.map((t) => (
+              <tr key={t.id}>
+                <td>
+                  <input
+                    className="traveler-name-input"
+                    aria-label="Traveler name"
+                    value={t.name}
+                    onChange={(e) => renameTraveler(t.id, e.target.value)}
+                  />
+                </td>
+                <td className="num">{t.entries.length}</td>
+                <td>
+                  {travelers.length > 1 && (
+                    <button className="btn-icon danger" aria-label={`Remove ${t.name}`} onClick={() => removeTraveler(t)}>
+                      &times;
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="form-row compact">
+          <input
+            placeholder="Traveler name"
+            value={newTravelerName}
+            onChange={(e) => setNewTravelerName(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && addTraveler()}
+          />
+          <button className="btn" onClick={addTraveler}>Add Traveler</button>
+        </div>
+      </div>
 
       <div className="card">
         <h3>Status Target</h3>
@@ -189,7 +271,7 @@ export function Settings({ settings, entries, onSettingsChange, onEntriesChange 
         <h3>Data Management</h3>
         <div className="button-row">
           <button className="btn" onClick={handleExport}>Export Activity (CSV)</button>
-          <button className="btn danger" onClick={handleClearData}>Clear All Data</button>
+          <button className="btn danger" onClick={handleClearData}>Clear Activity for {activeTraveler.name}</button>
         </div>
       </div>
     </div>

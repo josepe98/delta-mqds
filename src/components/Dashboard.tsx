@@ -3,12 +3,13 @@ import { MQDEntry, UserSettings, AnticipatedTrip, STATUS_THRESHOLDS, STATUS_COLO
 import { formatMQDs, formatPercent, getMonthName } from '../utils/formatters';
 
 interface Props {
-  entries: MQDEntry[];
+  entries: MQDEntry[]; // already limited to `year`
+  year: number;
   settings: UserSettings;
   onSettingsChange: (s: UserSettings) => void;
 }
 
-export function Dashboard({ entries, settings, onSettingsChange }: Props) {
+export function Dashboard({ entries, year, settings, onSettingsChange }: Props) {
   const [newTripDesc, setNewTripDesc] = useState('');
   const [newTripMQDs, setNewTripMQDs] = useState('');
   const target =
@@ -62,7 +63,9 @@ export function Dashboard({ entries, settings, onSettingsChange }: Props) {
   const currentMonth = now.getMonth() + 1;
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   const partialMonth = (daysInMonth - now.getDate()) / daysInMonth;
-  const monthsRemaining = (12 - currentMonth) + partialMonth;
+  // A past year has no months left to forecast; a future year has all twelve.
+  const monthsRemaining =
+    year < now.getFullYear() ? 0 : year > now.getFullYear() ? 12 : (12 - currentMonth) + partialMonth;
   const projectedBoostMQDs = Math.round(monthlyBoostMQDs * monthsRemaining);
   const anticipatedTripMQDs = settings.anticipatedTrips.reduce((sum, t) => sum + t.mqds, 0);
   const totalProjectedMQDs = projectedBoostMQDs + anticipatedTripMQDs;
