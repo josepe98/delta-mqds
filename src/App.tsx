@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppData, MQDEntry, UserSettings, Tab, Traveler } from './types';
+import { AppData, MQDEntry, UserSettings, Tab, Traveler, THEMES, ThemeId, DEFAULT_THEME } from './types';
 import { loadAppData, saveAppData } from './persistence';
 import { Dashboard } from './components/Dashboard';
 import { YearComparison } from './components/YearComparison';
@@ -79,6 +79,12 @@ export default function App() {
     void load();
   }, [load]);
 
+  // The color scheme is a data-theme attribute on <html>; App.css does the rest.
+  const theme = data?.theme ?? DEFAULT_THEME;
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
   // If the page is closed before the delayed save runs, send it on the way out.
   // Browsers cap such requests at about 64 KB, so this is a best effort; the
   // normal save has already run unless the page closes within SAVE_DELAY_MS.
@@ -147,6 +153,7 @@ export default function App() {
     update((d) => ({ ...d, travelers: d.travelers.map((t) => (t.id === id ? change(t) : t)) }));
   }
 
+  const setTheme = (next: ThemeId) => update((d) => ({ ...d, theme: next }));
   const setEntries = (next: MQDEntry[]) => updateTraveler((t) => ({ ...t, entries: next }));
   const setSettings = (next: UserSettings) => updateTraveler((t) => ({ ...t, settings: next }));
   // The Activity tab edits one year's entries; the other years are kept as they are.
@@ -260,6 +267,8 @@ export default function App() {
         {tab === 'settings' && (
           <Settings
             key={traveler.id}
+            theme={theme}
+            onThemeChange={setTheme}
             settings={settings}
             entries={entries}
             onSettingsChange={setSettings}
@@ -282,6 +291,18 @@ export default function App() {
             {saveState === 'saved' ? 'All changes saved.' : saveState === 'saving' ? 'Saving\u2026' : 'Not saved.'}
           </span>
         </p>
+        {data && (
+          <p className="footer-theme">
+            <label>
+              Color scheme
+              <select value={theme} onChange={(e) => setTheme(e.target.value as ThemeId)}>
+                {THEMES.map((t) => (
+                  <option key={t.id} value={t.id}>{t.name}</option>
+                ))}
+              </select>
+            </label>
+          </p>
+        )}
         <p className="disclaimer">
           This app is not affiliated with, endorsed by, or in any way officially connected to Delta Air Lines, Inc.
           All trademarks and service marks are the property of their respective owners.

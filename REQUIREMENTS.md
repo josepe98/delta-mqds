@@ -33,6 +33,11 @@ A web-based tool that helps airline loyalty program members track their Medallio
 - Spending Forecast card with per-card monthly spend/MQDs table
 - Anticipated Trips card for manually adding future trip MQD estimates
 
+### 2.3b Appearance
+- Five color schemes (Glass, Midnight and gold, Slate and teal, Paper and ink, Night), chosen in Settings or from the footer; the choice applies to the whole app and is saved in the data file
+- Each scheme is a set of CSS variables selected by a `data-theme` attribute on the page; components do not hold colors of their own
+- The Dashboard's headline figure is the amount still needed to reach the target (or the amount above it)
+
 ### 2.3a By Year
 - For the selected traveler, a table of MQDs by category with one column per year that has saved activity, plus an all-years column when there is more than one year
 - Total row (complete and pending together), a pending row when any MQDs are pending, and the Medallion status reached each year under the standard thresholds

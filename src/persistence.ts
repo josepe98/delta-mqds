@@ -1,4 +1,4 @@
-import { AppData, Traveler, UserSettings } from './types';
+import { AppData, Traveler, UserSettings, THEMES } from './types';
 import { defaultSettings } from './store';
 
 // Talks to the local data store served by the Vite dev/preview server
@@ -40,7 +40,8 @@ export function normalizeAppData(raw: unknown): AppData {
     typeof raw.activeTravelerId === 'string' && travelers.some((t) => t.id === raw.activeTravelerId)
       ? raw.activeTravelerId
       : travelers[0].id;
-  return { version: 1, activeTravelerId, travelers };
+  const theme = THEMES.find((t) => t.id === raw.theme)?.id;
+  return { version: 1, activeTravelerId, travelers, ...(theme ? { theme } : {}) };
 }
 
 async function errorFrom(res: Response): Promise<Error> {

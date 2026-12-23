@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { UserSettings, StatusLevel, STATUS_THRESHOLDS, STATUS_COLORS, MQDEntry, Traveler } from '../types';
+import { UserSettings, StatusLevel, STATUS_THRESHOLDS, STATUS_COLORS, MQDEntry, Traveler, THEMES, ThemeId } from '../types';
 import { createTraveler } from '../persistence';
 import { createCard, exportCSV } from '../store';
 import { formatMQDs } from '../utils/formatters';
@@ -12,6 +12,8 @@ interface Props {
   travelers: Traveler[];
   activeTravelerId: string;
   onTravelersChange: (travelers: Traveler[], activeTravelerId: string) => void;
+  theme: ThemeId;
+  onThemeChange: (theme: ThemeId) => void;
 }
 
 export function Settings({
@@ -22,6 +24,8 @@ export function Settings({
   travelers,
   activeTravelerId,
   onTravelersChange,
+  theme,
+  onThemeChange,
 }: Props) {
   const activeTraveler = travelers.find((t) => t.id === activeTravelerId) ?? travelers[0];
   const [newTravelerName, setNewTravelerName] = useState('');
@@ -119,6 +123,30 @@ export function Settings({
   return (
     <div className="settings-panel">
       <h2>Settings</h2>
+
+      <div className="card">
+        <h3>Appearance</h3>
+        <p className="card-description">The color scheme applies to the whole app, for every traveler.</p>
+        <div className="theme-grid">
+          {THEMES.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className={`theme-btn${t.id === theme ? ' active' : ''}`}
+              aria-pressed={t.id === theme}
+              onClick={() => onThemeChange(t.id)}
+            >
+              <span className="theme-swatches" aria-hidden="true">
+                {t.swatches.map((c, i) => (
+                  <span key={i} style={{ background: c }} />
+                ))}
+              </span>
+              {t.name}
+              <span className="theme-note">{t.note}</span>
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="card">
         <h3>Travelers</h3>

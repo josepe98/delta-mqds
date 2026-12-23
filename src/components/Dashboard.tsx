@@ -107,6 +107,12 @@ export function Dashboard({ entries, year, settings, onSettingsChange }: Props) 
           {settings.targetLevel !== 'Custom' && <span className="tier-badge large" />}
           <h2>{settings.targetLevel} Medallion Target: {formatMQDs(target)}</h2>
         </div>
+        <div className="hero-headline">
+          <span className={`hero-need${totalMQDs >= target ? ' reached' : ''}`}>
+            {formatMQDs(Math.abs(target - totalMQDs))}
+          </span>
+          <span className="hero-need-label">{totalMQDs >= target ? 'above target' : 'still needed'}</span>
+        </div>
         <div className="hero-numbers">
           <div className="hero-stat">
             <span className="hero-label">Earned</span>
@@ -133,9 +139,6 @@ export function Dashboard({ entries, year, settings, onSettingsChange }: Props) 
               </div>
               <p className="progress-text">
                 {formatPercent(totalMQDs / target)} of target
-                {totalMQDs < target
-                  ? ` \u2014 ${formatMQDs(target - totalMQDs)} still needed`
-                  : ` \u2014 ${formatMQDs(totalMQDs - target)} above target`}
               </p>
             </>
           );
@@ -240,6 +243,14 @@ export function Dashboard({ entries, year, settings, onSettingsChange }: Props) 
         <div className="hero-title-row">
           <h2>Projected Year-End</h2>
         </div>
+        <div className="hero-headline">
+          <span className={`hero-need${projectedTotal >= target ? ' reached' : ''}`}>
+            {formatMQDs(Math.abs(target - Math.round(projectedTotal)))}
+          </span>
+          <span className="hero-need-label">
+            {projectedTotal >= target ? 'above target by year-end' : 'still needed by year-end'}
+          </span>
+        </div>
         <div className="hero-numbers">
           <div className="hero-stat">
             <span className="hero-label">Earned</span>
@@ -271,9 +282,6 @@ export function Dashboard({ entries, year, settings, onSettingsChange }: Props) 
               </div>
               <p className="progress-text">
                 {formatPercent(projectedTotal / target)} of target
-                {projectedTotal < target
-                  ? ` \u2014 ${formatMQDs(target - Math.round(projectedTotal))} still needed`
-                  : ` \u2014 ${formatMQDs(Math.round(projectedTotal) - target)} above target`}
               </p>
             </>
           );

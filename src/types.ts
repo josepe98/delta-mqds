@@ -80,4 +80,19 @@ export interface AppData {
   version: 1;
   activeTravelerId: string;
   travelers: Traveler[];
+  // Color scheme; absent means the default.
+  theme?: ThemeId;
 }
+
+// Color schemes. Each id matches a [data-theme] block in App.css; the swatches
+// are only for the picker's preview (page, card, accent, headline figure).
+export const THEMES = [
+  { id: 'glass', name: 'Glass', note: 'Indigo on frosted white', swatches: ['#EEF2FF', '#4F46E5', '#10B981', '#FDE68A'] },
+  { id: 'midnight-gold', name: 'Midnight and gold', note: 'Navy and gold on cream', swatches: ['#F5F1E8', '#12203A', '#D4A72C', '#F2C94C'] },
+  { id: 'slate-teal', name: 'Slate and teal', note: 'Neutral grays, teal accent', swatches: ['#F1F3F5', '#1F2933', '#14B8A6', '#5EEAD4'] },
+  { id: 'paper-ink', name: 'Paper and ink', note: 'Black on white, one accent', swatches: ['#FFFFFF', '#FAFAF7', '#111111', '#D9400B'] },
+  { id: 'night', name: 'Night', note: 'Dark, emerald and amber', swatches: ['#0E1116', '#171C24', '#34D399', '#FBBF24'] },
+] as const;
+
+export type ThemeId = (typeof THEMES)[number]['id'];
+export const DEFAULT_THEME: ThemeId = 'glass';

@@ -13,7 +13,9 @@ export function formatDate(iso: string): string {
 }
 
 export function formatPercent(value: number): string {
-  return `${Math.round(value * 100)}%`;
+  // Never round a shortfall up to 100%: 99.7% of target is still short.
+  const pct = value < 1 ? Math.min(99, Math.round(value * 100)) : Math.round(value * 100);
+  return `${pct}%`;
 }
 
 export function getMonthName(monthNum: number): string {
