@@ -26,6 +26,14 @@ export function deduplicateEntries(
     existingFingerprints.set(entryFingerprint(e), e);
   }
 
+  // Entries saved as "Other" before the parser knew their category. A later
+  // import that recognises the same entry replaces it instead of adding a copy.
+  const otherKey = (e: MQDEntry) => `${e.date}|${e.description}|${e.totalMQDs}|${e.totalMiles}`;
+  const existingOther = new Map<string, MQDEntry>();
+  for (const e of existing) {
+    if (e.category === 'Other') existingOther.set(otherKey(e), e);
+  }
+
   const newEntries: MQDEntry[] = [];
   const duplicates: MQDEntry[] = [];
   const updated: MQDEntry[] = [];
@@ -42,7 +50,13 @@ export function deduplicateEntries(
         duplicates.push(entry);
       }
     } else {
-      newEntries.push(entry);
+      const other = entry.category !== 'Other' ? existingOther.get(otherKey(entry)) : undefined;
+      if (other) {
+        existingOther.delete(otherKey(entry));
+        updated.push({ ...entry, id: other.id, trip: other.trip });
+      } else {
+        newEntries.push(entry);
+      }
     }
   }
 

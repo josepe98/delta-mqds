@@ -63,6 +63,7 @@ export const DEFAULT_CATEGORIES = [
   'Delta Cars & Stays',
   'Delta Vacations',
   'Seat Upgrade',
+  'Choice Benefit',
 ];
 
 export type Tab = 'dashboard' | 'by-year' | 'activity' | 'import' | 'settings' | 'how-to-use';

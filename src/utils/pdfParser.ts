@@ -284,6 +284,10 @@ function parsePostedBlock(block: string[]): ParsedBlock | null {
   } else if (/^Seat Upgrade/i.test(header)) {
     category = 'Seat Upgrade';
     description = header;
+  } else if (/Choice Benefit/i.test(header)) {
+    // e.g. "2026 Choice Benefits Platinum MQD Boost"
+    category = 'Choice Benefit';
+    description = header;
   } else {
     category = 'Other';
   }
@@ -354,7 +358,9 @@ function parsePostedBlock(block: string[]): ParsedBlock | null {
       }
     }
     if (line.startsWith('Bonus MQDs:')) {
-      const val = parseMoney(line);
+      // The label repeats the entry title, which can hold a number of its own
+      // ("2026 Choice Benefits ..."), so only a $ amount counts on this line.
+      const val = parseDollarAmount(line);
       if (val) {
         bonusMQDs = val;
       } else if (i + 1 < block.length) {
