@@ -235,6 +235,7 @@ export function Settings({
                     type="number"
                     value={card.monthlySpend || ''}
                     onChange={(e) => updateCard(card.id, 'monthlySpend', Number(e.target.value))}
+                    className="table-input"
                     placeholder="0"
                     style={{ width: '6em' }}
                   />
@@ -244,6 +245,7 @@ export function Settings({
                     type="number"
                     value={card.mqdRate}
                     onChange={(e) => updateCard(card.id, 'mqdRate', Number(e.target.value))}
+                    className="table-input"
                     style={{ width: '4em' }}
                   />
                 </td>

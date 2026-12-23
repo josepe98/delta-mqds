@@ -55,7 +55,7 @@
   --header-bg: #FFFDF8;
   --field-bg: #FFFFFF;
   --color-text: #12203A;
-  --color-text-muted: #6B7280;
+  --color-text-muted: #5F6673;
   --color-border: #EDE7D9;
   --color-border-mid: #E0D8C6;
   --color-earned: #2F7D5B;
@@ -87,7 +87,8 @@
   --header-bg: #FFFFFF;
   --field-bg: #FFFFFF;
   --color-text: #1F2933;
-  --color-text-muted: #66727F;
+  --color-text-muted: #5C6773;
+  --color-earned: #047857;
   --color-border: #EDF0F2;
   --color-border-mid: #DDE2E7;
   --badge-info-text: #115E59;
@@ -119,6 +120,7 @@
   --field-bg-hover: #F3F3EE;
   --color-text: #111111;
   --color-text-muted: #6B6B6B;
+  --color-earned: #047857;
   --color-border: #EEEEE8;
   --color-border-mid: #DCDCD4;
   --badge-info-text: #111111;
@@ -828,6 +830,7 @@ body {
 }
 
 .form-row.compact input {
+  color: var(--color-text);
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--color-border-mid);
   border-radius: 6px;
@@ -853,6 +856,7 @@ body {
 
 .edit-row input,
 .edit-row select {
+  color: var(--color-text);
   padding: 0.25rem 0.4rem;
   border: 1px solid var(--color-border-mid);
   border-radius: 5px;
@@ -1108,6 +1112,7 @@ body {
 }
 
 .custom-target-input {
+  color: var(--color-text);
   width: 5rem;
   padding: 0.25rem;
   text-align: center;
@@ -1316,7 +1321,8 @@ body {
   box-shadow: var(--shadow);
 }
 
-.traveler-name-input {
+.traveler-name-input,
+.table-input {
   padding: 0.35rem 0.55rem;
   border: 1px solid var(--color-border-mid);
   border-radius: var(--radius-sm);
