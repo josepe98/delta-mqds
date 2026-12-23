@@ -13,6 +13,8 @@ Upload your Delta Account Activity PDFs and see your year-to-date MQDs, pending 
 - **Manual entries** — add, edit, filter, and categorize activity
 - **CSV export** — download your data for your own records
 - **Travelers and years** — track more than one person, and switch between years
+- **By Year** — compare MQDs by category across every saved year, with the status reached each year
+- **Color schemes** — five switchable themes, chosen in Settings
 - **Saved locally** — everything is saved automatically to one file on your computer; no cloud, no cookies, no analytics
 
 ## Stack
