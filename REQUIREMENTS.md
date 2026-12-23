@@ -101,7 +101,7 @@ A web-based tool that helps airline loyalty program members track their Medallio
 
 ### 3.3 Deployment
 - Local only. The app is not hosted anywhere; it is run on the user's own machine with `npm run dev`, or `npm run build && npm run preview` for the production build.
-- The local server binds to `localhost` only (dev: port 5183, preview: port 5174).
+- The local server binds to `localhost` only (port 5174 for both the dev and preview servers, so only one runs at a time).
 - Security headers (CSP, `X-Frame-Options`, etc.) are sent by the preview server, configured in `vite.config.ts`.
 - The local server must be running for the app to work, because it stores the data. Opening the built files directly, or serving them from a plain static host, is not supported.
 

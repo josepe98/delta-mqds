@@ -26,9 +26,9 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5183.
+Then open http://localhost:5174.
 
-To run the production build instead: `npm run build`, then `npm run preview`, and open http://localhost:5174.
+To run the production build instead: `npm run build`, then `npm run preview`, and open the same address. Both use port 5174, so stop one before starting the other.
 
 This app is local only — it is not hosted anywhere, and it contains no analytics or tracking.
 

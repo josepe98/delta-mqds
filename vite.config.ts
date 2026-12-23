@@ -17,6 +17,6 @@ export default defineConfig({
   // mqdDataStore serves /api/data, which saves the app's data to a file on this machine.
   plugins: [react(), mqdDataStore()],
   // Bound to localhost only; fixed ports, fail rather than silently pick another.
-  server: { host: 'localhost', port: 5183, strictPort: true },
+  server: { host: 'localhost', port: 5174, strictPort: true },
   preview: { host: 'localhost', port: 5174, strictPort: true, headers: securityHeaders },
 })
