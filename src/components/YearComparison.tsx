@@ -46,8 +46,6 @@ export function YearComparison({ travelerName, entries, selectedYear, onSelectYe
     return a.localeCompare(b);
   });
 
-  const rowTotal = (row: Map<number, number>) => [...row.values()].reduce((sum, v) => sum + v, 0);
-  const grandTotal = [...yearTotals.values()].reduce((sum, v) => sum + v, 0);
   const anyPending = yearPending.size > 0;
 
   return (
@@ -77,7 +75,6 @@ export function YearComparison({ travelerName, entries, selectedYear, onSelectYe
                       </button>
                     </th>
                   ))}
-                  {years.length > 1 && <th className="num">All years</th>}
                 </tr>
               </thead>
               <tbody>
@@ -91,7 +88,6 @@ export function YearComparison({ travelerName, entries, selectedYear, onSelectYe
                           {row.has(y) ? formatMQDs(row.get(y)!) : <span className="muted">&mdash;</span>}
                         </td>
                       ))}
-                      {years.length > 1 && <td className="num">{formatMQDs(rowTotal(row))}</td>}
                     </tr>
                   );
                 })}
@@ -100,7 +96,6 @@ export function YearComparison({ travelerName, entries, selectedYear, onSelectYe
                   {years.map((y) => (
                     <td key={y} className="num">{formatMQDs(yearTotals.get(y) ?? 0)}</td>
                   ))}
-                  {years.length > 1 && <td className="num">{formatMQDs(grandTotal)}</td>}
                 </tr>
                 {anyPending && (
                   <tr>
@@ -110,7 +105,6 @@ export function YearComparison({ travelerName, entries, selectedYear, onSelectYe
                         {yearPending.has(y) ? formatMQDs(yearPending.get(y)!) : <>&mdash;</>}
                       </td>
                     ))}
-                    {years.length > 1 && <td />}
                   </tr>
                 )}
                 <tr>
@@ -120,7 +114,6 @@ export function YearComparison({ travelerName, entries, selectedYear, onSelectYe
                       {tierReached(yearTotals.get(y) ?? 0) ?? <span className="muted">&mdash;</span>}
                     </td>
                   ))}
-                  {years.length > 1 && <td />}
                 </tr>
               </tbody>
             </table>

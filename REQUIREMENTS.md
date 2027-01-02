@@ -39,7 +39,7 @@ A web-based tool that helps airline loyalty program members track their Medallio
 - The Dashboard's headline figure is the amount still needed to reach the target (or the amount above it)
 
 ### 2.3a By Year
-- For the selected traveler, a table of MQDs by category with one column per year that has saved activity, plus an all-years column when there is more than one year
+- For the selected traveler, a table of MQDs by category with one column per year that has saved activity; a new year's column appears as soon as it has an entry
 - Total row (complete and pending together), a pending row when any MQDs are pending, and the Medallion status reached each year under the standard thresholds
 - Selecting a year heading opens that year on the Dashboard
 
